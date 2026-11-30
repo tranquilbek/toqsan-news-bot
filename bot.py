@@ -155,13 +155,18 @@ def format_msg(it: dict) -> str:
 
 def send(text: str) -> bool:
     url = f"https://api.telegram.org/bot{TOKEN}/sendMessage"
-    for _ in range(3):
-        r = requests.post(url, data={
-            "chat_id": CHAT_ID,
-            "text": text,
-            "parse_mode": "HTML",
-            "disable_web_page_preview": "false",
-        }, timeout=20)
+    for attempt in range(4):
+        try:
+            r = requests.post(url, data={
+                "chat_id": CHAT_ID,
+                "text": text,
+                "parse_mode": "HTML",
+                "disable_web_page_preview": "false",
+            }, timeout=20)
+        except requests.RequestException as ex:  # обрыв связи — ждём и пробуем снова
+            print(f"[!] Telegram, попытка {attempt + 1}: {ex}")
+            time.sleep(5 * (attempt + 1))
+            continue
         if r.ok:
             return True
         if r.status_code == 429:  # Telegram просит подождать
@@ -207,15 +212,17 @@ def main() -> None:
     unique.sort(key=lambda i: i["time"])
 
     sent = 0
-    for it in unique:
-        if send(format_msg(it)):
-            sent += 1
-            seen["keys"] += [it["link"], norm_title(it["title"])]
-            time.sleep(3)   # лимит Telegram для групп ~20 сообщений в минуту
-
-    seen["first_run_done"] = True
-    save_seen(seen)
-    print(f"Отправлено: {sent}")
+    try:
+        for it in unique:
+            if send(format_msg(it)):
+                sent += 1
+                seen["keys"] += [it["link"], norm_title(it["title"])]
+                time.sleep(3)   # лимит Telegram для групп ~20 сообщений в минуту
+    finally:
+        # сохраняем в любом случае, чтобы при сбое не было повторов
+        seen["first_run_done"] = True
+        save_seen(seen)
+        print(f"Отправлено: {sent} из {len(unique)}")
 
 
 if __name__ == "__main__":
