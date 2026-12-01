@@ -25,7 +25,7 @@ import requests
 # filter: True  — лента общая (не только футбол), пропускаем только футбольное
 FEEDS = [
     {"name": "Sports.kz",    "url": "https://www.sports.kz/rss",                         "kind": "kz",    "filter": True},
-    {"name": "Championat",   "url": "https://www.championat.com/rss/news/football/",     "kind": "world", "filter": False},
+    {"name": "Sports.ru",    "url": "https://www.sports.ru/rss/rubric.xml?s=208",        "kind": "world", "filter": False},
     {"name": "ESPN",         "url": "https://www.espn.com/espn/rss/soccer/news",         "kind": "world", "filter": False},
     {"name": "Sky Sports",   "url": "https://www.skysports.com/rss/12040",               "kind": "world", "filter": True},
     {"name": "BBC Sport",    "url": "https://feeds.bbci.co.uk/sport/football/rss.xml",   "kind": "world", "filter": False},
@@ -54,7 +54,7 @@ BLOCK_WORDS = ["хоккей", "нхл", "кхл", "бокс", "ufc", "mma", "т
 
 MAX_AGE_HOURS = 24        # старее — не присылаем
 FIRST_RUN_PER_FEED = 3    # при самом первом запуске — только по 3 свежих с каждой ленты
-MAX_PER_RUN = 25          # больше за один запуск не шлём, чтобы не заспамить чат
+MAX_PER_RUN = 30          # больше за один запуск не шлём, чтобы не заспамить чат
 SUMMARY_LEN = 300         # длина короткого описания
 SEEN_FILE = Path(__file__).with_name("seen.json")
 SEEN_LIMIT = 5000
