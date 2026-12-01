@@ -25,7 +25,7 @@ import requests
 # filter: True  — лента общая (не только футбол), пропускаем только футбольное
 FEEDS = [
     {"name": "Sports.kz",    "url": "https://www.sports.kz/rss",                         "kind": "kz",    "filter": True},
-    {"name": "Sports.ru",    "url": "https://www.sports.ru/rss/rubric.xml?s=208",        "kind": "world", "filter": False},
+    {"name": "Sports.ru",    "url": "https://www.sports.ru/rss/all_news.xml",            "kind": "world", "filter": True},
     {"name": "ESPN",         "url": "https://www.espn.com/espn/rss/soccer/news",         "kind": "world", "filter": False},
     {"name": "Sky Sports",   "url": "https://www.skysports.com/rss/12040",               "kind": "world", "filter": True},
     {"name": "BBC Sport",    "url": "https://feeds.bbci.co.uk/sport/football/rss.xml",   "kind": "world", "filter": False},
