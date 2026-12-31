@@ -1,7 +1,5 @@
 {
 "keys": [
-"https://www.sports.kz/news/razgromom-obernulsya-match-barselonyi-v-la-lige-s-udaleniem",
-"разгромомобернулсяматчбарселонывлалигесудалением",
 "https://www.sports.ru/football/1117479984-barsa-zabila-171-gol-v-2026-m-bolshe-vsex-v-top-5-lig-u-bavarii-167-go.html",
 "барсазабила171голв2026мбольшевсехвтоп5лигубаварии167",
 "https://www.sports.ru/football/1117479996-barselona-zabivala-v-srednem-3-gola-za-igru-v-2026-godu-eto-ee-luchsha.html",
@@ -4999,7 +4997,9 @@
 "https://www.sports.ru/football/1117533003-sports-pozdravlyaet-s-novym-godom.html",
 "спортспоздравляетсновымгодом",
 "https://www.sports.kz/news/futbolist-reala-poluchil-perelom-nogi-i-vyibyil-do-kontsa-sezona",
-"футболистреалаполучилпереломногиивыбылдоконцасезона"
+"футболистреалаполучилпереломногиивыбылдоконцасезона",
+"https://www.sports.kz/news/jasulan-amir-sdelal-zayavlenie-ob-osobennom-gode",
+"жасуланамирсделалзаявлениеобособенномгоде"
 ],
 "first_run_done": true
 }
